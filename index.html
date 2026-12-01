@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ জন্মদিন, মোছাঃ জান্নাতুল মাওয়া | Happy Birthday Mst. Zannatul Maowa</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tone.js for gentle synthesized birthday music box chimes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  
+  <!-- Google Fonts: Bengali & Elegant Serif/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Noto Serif Bengali', 'Hind Siliguri', 'serif'],
+            script: ['Galada', 'cursive'],
+            display: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            rosewarm: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            },
+            goldsoft: {
+              100: '#fef9c3',
+              300: '#fde047',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle animations & glassmorphism */
+    body {
+      background: linear-gradient(135deg, #fff5f7 0%, #fff0f3 35%, #fdf2f8 70%, #fffbeb 100%);
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(244, 63, 94, 0.25); }
+      50% { box-shadow: 0 0 38px rgba(244, 63, 94, 0.5); }
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .candle-flame {
+      animation: flicker 0.6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .poem-paper {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,245,247,0.92) 100%);
+      box-shadow: 0 20px 50px -12px rgba(159, 18, 57, 0.14);
+    }
+
+    /* Hide scrollbar for smooth horizontal swipe on mobile if needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Full-screen Canvas for Falling Petals & Celebration Confetti -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Toast Notification Banner (Replaces any alert/confirm) -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+    <div class="bg-rose-900/95 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 border border-rose-400/30">
+      <span id="toastIcon">✨</span>
+      <span id="toastMessage">শুভ জন্মদিন জান্নাতুল মাওয়া!</span>
+    </div>
+  </div>
+
+  <!-- Welcome Intro Overlay (Tap to Open Card & Start Music) -->
+  <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-rose-950 via-rose-900 to-amber-950 text-white transition-opacity duration-700">
+    <div class="max-w-md w-full text-center p-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl animate-float">
+      <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-rose-400 to-amber-300 flex items-center justify-center shadow-lg">
+        <svg class="w-10 h-10 text-rose-950" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <p class="text-rose-200 text-xs uppercase tracking-[0.25em] mb-2">A Special Birthday Surprise</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">Mst. Zannatul Maowa</h1>
+      <p class="font-bengali text-rose-100/90 text-lg mb-8">আমার প্রিয় "দাদু"-র জন্মদিনের বিশেষ উপহার</p>
+      
+      <button id="openGiftBtn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-semibold text-lg shadow-xl shadow-rose-950/50 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 cursor-pointer">
+        <span>কার্ডটি খুলুন (Open Wish)</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Top Controls -->
+  <header class="sticky top-0 z-30 glass-card border-b border-rose-100/80 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center font-script text-xl shadow-sm">
+          ম
+        </span>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-rose-950 leading-tight">Mst. Zannatul Maowa</h2>
+          <p class="text-[11px] sm:text-xs text-rose-600 font-bengali">শুভ জন্মদিন, আমার দাদু ❤️🎂</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Music Toggle Button -->
+        <button id="musicToggleBtn" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 cursor-pointer" title="Toggle Birthday Melody">
+          <span id="musicIcon">🎵</span>
+          <span id="musicLabel" class="hidden sm:inline">সুর চালু করুন</span>
+        </button>
+
+        <!-- Confetti Burst Button -->
+        <button id="confettiBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:opacity-95 text-white text-xs sm:text-sm font-medium shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          <span>🎉</span>
+          <span>উৎসব</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-12">
+
+    <!-- Hero Birthday Banner -->
+    <section class="relative overflow-hidden rounded-3xl glass-card p-6 sm:p-10 md:p-12 text-center shadow-xl border border-rose-200/70">
+      <!-- Decorative background blurs -->
+      <div class="absolute -top-24 -left-24 w-64 h-64 bg-rose-300/30 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-amber-300/30 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/90 text-rose-700 text-xs sm:text-sm font-semibold mb-4 border border-rose-200">
+          <span>✨</span> শুভ জন্মদিন • Happy Birthday <span>✨</span>
+        </span>
+
+        <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-rose-950 tracking-tight mb-3">
+          Mst. Zannatul Maowa
+        </h1>
+
+        <p class="font-script text-2xl sm:text-3xl text-rose-600 mb-4">
+          আমার সরল-সোজা মিষ্টি "দাদু"
+        </p>
+
+        <p class="font-bengali text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+          তোমার জীবনের প্রতিটি দিন হোক হাসি, ভালোবাসা আর অনাবিল প্রশান্তিতে ভরা। 
+          সব অভিমান আর খুনসুটি নিয়ে এভাবেই সারাজীবন পাশে থেকো। জন্মদিনের অনেক অনেক শুভেচ্ছা ও ভালোবাসা!
+        </p>
+
+        <!-- Featured Portrait Highlight -->
+        <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-3xl p-2 bg-gradient-to-tr from-rose-500 via-pink-400 to-amber-400 shadow-2xl animate-glow">
+          <img 
+            src="saif/cartoon.jpg" 
+            alt="Special Portrait of Us" 
+            class="w-full h-full object-cover rounded-2xl bg-rose-50"
+            onerror="handleImgError(this, 'আমাদের বিশেষ মুহূর্ত')"
+          />
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white px-4 py-1 rounded-full shadow-md border border-rose-100 text-xs font-bengali font-semibold text-rose-700">
+            ❤️ চিরকালের সঙ্গী ❤️
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Dedicated Bengali Poem Section -->
+    <section id="poemSection" class="relative">
+      <div class="poem-paper rounded-3xl p-6 sm:p-10 md:p-12 border border-rose-200/80 relative overflow-hidden">
+        <!-- Decorative Corner Flourish -->
+        <div class="flex flex-col items-center text-center mb-8">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3 shadow-inner">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h2 class="font-bengali text-2xl sm:text-3xl font-bold text-rose-950">
+            আমার একটা উনি আছে...
+          </h2>
+          <p class="text-xs sm:text-sm text-rose-500 mt-1 font-bengali">শুধু তোমার জন্য লেখা ভালোবাসার পঙক্তিমালা</p>
+        </div>
+
+        <!-- Stanzas Grid -->
+        <div class="max-w-2xl mx-auto space-y-6 font-bengali text-base sm:text-xl leading-relaxed text-slate-800 text-center">
+          
+          <!-- Stanza 1 -->
+          <div class="p-5 rounded-2xl bg-white/80 border border-rose-100 shadow-sm hover:border-rose-300 transition">
+            <p>আমার একটা উনি আছে, ডাকে আমায় দাদু বলে</p>
+            <p>উনি বড় শান্ত মানুষ, সরল-সোজা বাচ্চা সুলভ</p>
+            <p>দাদু আমার মনের মানুষ, প্রেম জোড়ানো আখি তার</p>
+            <p>কেশগুলো তার একটু ছোট, ঘ্রাণটা তার অমৃত।</p>
+          </div>
+
+          <!-- Stanza 2 -->
+          <div class="p-5 rounded-2xl bg-white/80 border border-rose-100 shadow-sm hover:border-rose-300 transition">
+            <p>কথায় কথায় আমায় বলে,</p>
+            <p>দাদু তুই দিবি ফাড়ি? আমায় ফেলে প্রবাস পাড়ি?</p>
+            <p>অশ্রুসিক্ত নয়ন নিয়ে, আর্জি করে আমায় উনি,</p>
+            <p>মেরো না দাদু আমায় কবু, ভুল করি সদা তবু</p>
+          </div>
+
+          <!-- Stanza 3 -->
+          <div class="p-5 rounded-2xl bg-white/80 border border-rose-100 shadow-sm hover:border-rose-300 transition">
+            <p>আমার দাদু অভিমানি, অভিমান তার একটু খানি</p>
+            <p>বলে দাদু আমি তর, ডাকবে না তকে কবু কেউ</p>
+          </div>
+
+          <!-- Stanza 4 -->
+          <div class="p-5 rounded-2xl bg-white/80 border border-rose-100 shadow-sm hover:border-rose-300 transition">
+            <p>আমার দাদু সত্যবাদী, একটু বেশি স্পষ্টভাষী</p>
+            <p>আবার উনি সরল-সোজা, বোঝে না কোন জটিলতা।</p>
+          </div>
+
+          <!-- Stanza 5 -->
+          <div class="p-5 rounded-2xl bg-white/80 border border-rose-100 shadow-sm hover:border-rose-300 transition">
+            <p>আমার দাদু একটু কটু, মাকে বকে নিত্য প্রতি</p>
+            <p>মা ই যে তার প্রাণ, বাপ যেন স্বপ্নের কুমার।</p>
+          </div>
+
+          <!-- Stanza 6 -->
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 shadow-sm font-semibold text-rose-950">
+            <p>আমার দাদু বড্ড ভালো, সয় যে সে আমার কালো।</p>
+            <p>আমার একজন উনি আছে, ডাকে আমায় দাদু বলে।</p>
+          </div>
+
+        </div>
+
+        <!-- Copy Poem Button -->
+        <div class="mt-8 text-center">
+          <button id="copyPoemBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-sm font-bengali font-medium transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>কবিতাটি কপি করুন</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Memories Gallery Section -->
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Captured Moments</span>
+          <h2 class="font-bengali text-2xl sm:text-3xl font-bold text-rose-950">আমাদের সুন্দর কিছু স্মৃতি</h2>
+        </div>
+
+        <!-- Optional helper button in case user wants to load custom photos from device -->
+        <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bengali font-medium shadow-sm cursor-pointer transition self-start sm:self-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>ছবি পরিবর্তন / যোগ করুন</span>
+          <input type="file" id="photoUploadInput" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- 4-Card Responsive Gallery Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Photo 1 -->
+        <div class="group glass-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-rose-100 flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-rose-50 cursor-pointer" onclick="openLightbox(0)">
+            <img 
+              id="galleryImg0"
+              src="saif/cou.jpg" 
+              alt="আমাদের রঙিন মুহূর্ত" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="handleImgError(this, 'স্মৃতি ১')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-rose-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-bengali">বড় করে দেখতে ক্লিক করুন 🔍</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bengali font-semibold text-rose-950 text-base">রঙিন স্বপ্নের মতো</h3>
+            <p class="font-bengali text-xs text-slate-500 mt-0.5">পাশাপাশি পথচলার এক মিষ্টি ছবি</p>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="group glass-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-rose-100 flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-rose-50 cursor-pointer" onclick="openLightbox(1)">
+            <img 
+              id="galleryImg1"
+              src="saif/soho.jpg" 
+              alt="লেক পাড়ের বিকেল" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="handleImgError(this, 'স্মৃতি ২')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-rose-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-bengali">বড় করে দেখতে ক্লিক করুন 🔍</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bengali font-semibold text-rose-950 text-base">শান্ত বিকেলের হাসি</h3>
+            <p class="font-bengali text-xs text-slate-500 mt-0.5">খোলা আকাশ আর আমাদের গল্প</p>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="group glass-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-rose-100 flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-rose-50 cursor-pointer" onclick="openLightbox(2)">
+            <img 
+              id="galleryImg2"
+              src="saif/sohu.jpg" 
+              alt="একসাথে ঘোরাঘুরি" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="handleImgError(this, 'স্মৃতি ৩')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-rose-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-bengali">বড় করে দেখতে ক্লিক করুন 🔍</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bengali font-semibold text-rose-950 text-base">প্রিয় মানুষের সাথে</h3>
+            <p class="font-bengali text-xs text-slate-500 mt-0.5">প্রতিটি মুহূর্ত যেন উৎসব</p>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="group glass-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-rose-100 flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-rose-50 cursor-pointer" onclick="openLightbox(3)">
+            <img 
+              id="galleryImg3"
+              src="saif/cartoon.jpg" 
+              alt="বৃষ্টিভেজা সুন্দর দিন" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="handleImgError(this, 'স্মৃতি ৪')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-rose-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-bengali">বড় করে দেখতে ক্লিক করুন 🔍</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bengali font-semibold text-rose-950 text-base">অ-আ-ক-খ এর প্রাঙ্গণে</h3>
+            <p class="font-bengali text-xs text-slate-500 mt-0.5">বৃষ্টিস্নাত এক মায়াবী দিন</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake & Wish Section -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 text-center border border-rose-200/80 shadow-lg">
+      <h2 class="font-bengali text-2xl sm:text-3xl font-bold text-rose-950 mb-2">
+        মোমবাতি নিভিয়ে একটি উইশ করো, দাদু! 🎂
+      </h2>
+      <p class="font-bengali text-sm sm:text-base text-slate-600 mb-6">
+        নিচের কেকের মোমবাতিতে ট্যাপ করে জন্মদিনের উইশ পূর্ণ করো
+      </p>
+
+      <!-- Custom Interactive SVG Birthday Cake -->
+      <div class="max-w-xs mx-auto my-4 select-none">
+        <svg id="birthdayCakeSvg" viewBox="0 0 260 220" class="w-full h-auto cursor-pointer drop-shadow-md" onclick="blowCandles()">
+          <!-- Plate -->
+          <ellipse cx="130" cy="198" rx="115" ry="14" fill="#fce7f3" stroke="#fbcfe8" stroke-width="2"/>
+          <!-- Bottom Cake Tier -->
+          <rect x="45" y="135" width="170" height="58" rx="14" fill="#fb7185"/>
+          <path d="M45 148 Q66 162 87 148 T130 148 T173 148 T215 148 L215 135 Q215 125 200 125 L60 125 Q45 125 45 135 Z" fill="#fff1f2"/>
+          <!-- Top Cake Tier -->
+          <rect x="70" y="82" width="120" height="48" rx="12" fill="#f43f5e"/>
+          <path d="M70 94 Q90 106 110 94 T150 94 T190 94 L190 82 Q190 74 178 74 L82 74 Q70 74 70 82 Z" fill="#ffffff"/>
+          
+          <!-- Decorative Cherries / Dots -->
+          <circle cx="90" cy="168" r="4" fill="#fef08a"/>
+          <circle cx="130" cy="168" r="4" fill="#fef08a"/>
+          <circle cx="170" cy="168" r="4" fill="#fef08a"/>
+
+          <!-- Candles (3 Candles) -->
+          <g id="candlesGroup">
+            <!-- Left Candle -->
+            <rect x="96" y="46" width="8" height="28" rx="3" fill="#fde047"/>
+            <path id="flame1" class="candle-flame" d="M100 26 C105 34, 105 42, 100 45 C95 42, 95 34, 100 26 Z" fill="#f97316"/>
+            
+            <!-- Center Candle -->
+            <rect x="126" y="40" width="8" height="34" rx="3" fill="#38bdf8"/>
+            <path id="flame2" class="candle-flame" d="M130 20 C135 28, 135 36, 130 39 C125 36, 125 28, 130 20 Z" fill="#f97316"/>
+            
+            <!-- Right Candle -->
+            <rect x="156" y="46" width="8" height="28" rx="3" fill="#a78bfa"/>
+            <path id="flame3" class="candle-flame" d="M160 26 C165 34, 165 42, 160 45 C155 42, 155 34, 160 26 Z" fill="#f97316"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="cakeStatusText" class="font-bengali text-rose-700 font-medium text-base mb-4">
+        ✨ কেকের উপর ক্লিক করে মোমবাতি নেভাও!
+      </div>
+
+      <button id="relightBtn" onclick="relightCandles()" class="hidden px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bengali font-semibold transition cursor-pointer">
+        আবার মোমবাতি জ্বালাও 🕯️
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 px-4 border-t border-rose-200/60 bg-white/50">
+    <p class="font-bengali text-rose-900 font-semibold text-base">
+      শুভ জন্মদিন, মোছাঃ জান্নাতুল মাওয়া (দাদু) ❤️
+    </p>
+    <p class="text-xs text-slate-500 mt-1">
+      Made with endless love & prayers for your happiness
+    </p>
+  </footer>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button onclick="closeLightbox(event, true)" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl cursor-pointer transition">
+      ✕
+    </button>
+    <div class="max-w-3xl w-full flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Full View" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl border border-white/20 object-contain" />
+      <p id="lightboxCaption" class="font-bengali text-white text-lg mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Global State & References
+     */
+    let isMusicPlaying = false;
+    let melodyLoop = null;
+    let synth = null;
+    let candlesBlown = false;
+
+    const galleryCaptions = [
+      "রঙিন স্বপ্নের মতো — পাশাপাশি পথচলার এক মিষ্টি ছবি",
+      "শান্ত বিকেলের হাসি — খোলা আকাশ আর আমাদের গল্প",
+      "প্রিয় মানুষের সাথে — প্রতিটি মুহূর্ত যেন উৎসব",
+      "অ-আ-ক-খ এর প্রাঙ্গণে — বৃষ্টিস্নাত এক মায়াবী দিন"
+    ];
+
+    /**
+     * Graceful image fallback if a local filename isn't resolved in preview
+     */
+    function handleImgError(imgEl, labelText) {
+      imgEl.onerror = null;
+      const encoded = encodeURIComponent(labelText || "Zannatul Maowa");
+      imgEl.src = `https://placehold.co/600x750/ffe4e6/9f1239?text=${encoded}`;
+    }
+
+    /**
+     * Toast Notification Helper (Never uses alert)
+     */
+    let toastTimer = null;
+    function showToast(message, icon = "✨") {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMessage").textContent = message;
+      document.getElementById("toastIcon").textContent = icon;
+      
+      box.classList.remove("opacity-0", "-translate-y-4", "pointer-events-none");
+      box.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0", "-translate-y-4", "pointer-events-none");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 3200);
+    }
+
+    /**
+     * Synthesized Birthday Music Box Melody using Tone.js (No external audio files)
+     */
+    async function toggleMusic() {
+      try {
+        if (!isMusicPlaying) {
+          await Tone.start();
+          if (!synth) {
+            synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "sine" },
+              envelope: { attack: 0.04, decay: 0.3, sustain: 0.2, release: 1.2 }
+            }).toDestination();
+            synth.volume.value = -10;
+          }
+
+          // Happy Birthday melody notes & durations
+          const notes = [
+            { time: "0:0", note: "C4", dur: "8n" },
+            { time: "0:0:2", note: "C4", dur: "8n" },
+            { time: "0:1", note: "D4", dur: "4n" },
+            { time: "0:2", note: "C4", dur: "4n" },
+            { time: "0:3", note: "F4", dur: "4n" },
+            { time: "1:0", note: "E4", dur: "2n" },
+
+            { time: "1:2", note: "C4", dur: "8n" },
+            { time: "1:2:2", note: "C4", dur: "8n" },
+            { time: "1:3", note: "D4", dur: "4n" },
+            { time: "2:0", note: "C4", dur: "4n" },
+            { time: "2:1", note: "G4", dur: "4n" },
+            { time: "2:2", note: "F4", dur: "2n" },
+
+            { time: "3:0", note: "C4", dur: "8n" },
+            { time: "3:0:2", note: "C4", dur: "8n" },
+            { time: "3:1", note: "C5", dur: "4n" },
+            { time: "3:2", note: "A4", dur: "4n" },
+            { time: "3:3", note: "F4", dur: "4n" },
+            { time: "4:0", note: "E4", dur: "4n" },
+            { time: "4:1", note: "D4", dur: "2n" },
+
+            { time: "4:3", note: "Bb4", dur: "8n" },
+            { time: "4:3:2", note: "Bb4", dur: "8n" },
+            { time: "5:0", note: "A4", dur: "4n" },
+            { time: "5:1", note: "F4", dur: "4n" },
+            { time: "5:2", note: "G4", dur: "4n" },
+            { time: "5:3", note: "F4", dur: "2n" }
+          ];
+
+          if (melodyLoop) {
+            melodyLoop.dispose();
+          }
+
+          melodyLoop = new Tone.Part((time, value) => {
+            synth.triggerAttackRelease(value.note, value.dur, time);
+          }, notes);
+
+          melodyLoop.loop = true;
+          melodyLoop.loopEnd = "6:2";
+          Tone.Transport.bpm.value = 105;
+          melodyLoop.start(0);
+          Tone.Transport.start();
+
+          isMusicPlaying = true;
+          document.getElementById("musicIcon").textContent = "🎶";
+          document.getElementById("musicLabel").textContent = "সুর চলছে";
+          showToast("জন্মদিনের মিষ্টি সুর বাজছে...", "🎶");
+        } else {
+          Tone.Transport.stop();
+          isMusicPlaying = false;
+          document.getElementById("musicIcon").textContent = "🎵";
+          document.getElementById("musicLabel").textContent = "সুর চালু করুন";
+          showToast("সুর বন্ধ করা হয়েছে", "🔇");
+        }
+      } catch (err) {
+        console.error("Audio playback error:", err);
+      }
+    }
+
+    /**
+     * Canvas Particle System: Falling Rose Petals + Burst Confetti
+     */
+    const canvas = document.getElementById("celebrationCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor(isBurst = false) {
+        this.isBurst = isBurst;
+        if (isBurst) {
+          this.x = canvas.width / 2 + (Math.random() - 0.5) * 160;
+          this.y = canvas.height * 0.45;
+          this.vx = (Math.random() - 0.5) * 12;
+          this.vy = -Math.random() * 11 - 3;
+          this.gravity = 0.25;
+          this.size = Math.random() * 8 + 5;
+          this.life = 140;
+        } else {
+          this.x = Math.random() * canvas.width;
+          this.y = -20;
+          this.vx = (Math.random() - 0.5) * 1.4;
+          this.vy = Math.random() * 1.6 + 0.8;
+          this.gravity = 0;
+          this.size = Math.random() * 7 + 5;
+          this.life = 9999;
+        }
+        const palette = ["#f43f5e", "#fb7185", "#fda4af", "#f59e0b", "#ec4899", "#fde047"];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.08;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += this.gravity;
+        this.angle += this.spin;
+        if (this.isBurst) {
+          this.life--;
+        } else if (this.y > canvas.height + 20) {
+          this.y = -20;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.isBurst ? Math.max(0, this.life / 140) : 0.65;
+        // Draw petal / confetti shape
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Seed ambient falling petals
+    for (let i = 0; i < 28; i++) {
+      const p = new Particle(false);
+      p.y = Math.random() * canvas.height;
+      particles.push(p);
+    }
+
+    function triggerConfettiBurst(count = 75) {
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle(true));
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.update();
+        p.draw();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    /**
+     * Interactive Cake Candle Blow & Relight
+     */
+    function blowCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      ["flame1", "flame2", "flame3"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+      document.getElementById("cakeStatusText").textContent = "🎉 আলহামদুলিল্লাহ! শুভ জন্মদিন আমার প্রিয় দাদু! তোমার সব নেক আশা পূর্ণ হোক ❤️";
+      document.getElementById("relightBtn").classList.remove("hidden");
+      triggerConfettiBurst(100);
+      showToast("শুভ জন্মদিন, জান্নাতুল মাওয়া!", "🎂");
+    }
+
+    function relightCandles() {
+      candlesBlown = false;
+      ["flame1", "flame2", "flame3"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "block";
+      });
+      document.getElementById("cakeStatusText").textContent = "✨ কেকের উপর ক্লিক করে মোমবাতি নেভাও!";
+      document.getElementById("relightBtn").classList.add("hidden");
+    }
+
+    /**
+     * Lightbox Viewer
+     */
+    function openLightbox(index) {
+      const imgEl = document.getElementById(`galleryImg${index}`);
+      if (!imgEl) return;
+      document.getElementById("lightboxImg").src = imgEl.src;
+      document.getElementById("lightboxCaption").textContent = galleryCaptions[index] || "";
+      document.getElementById("lightboxModal").classList.remove("hidden");
+    }
+
+    function closeLightbox(event, force = false) {
+      if (force || event.target.id === "lightboxModal") {
+        document.getElementById("lightboxModal").classList.add("hidden");
+      }
+    }
+
+    /**
+     * Copy Poem using reliable fallback execCommand
+     */
+    document.getElementById("copyPoemBtn").addEventListener("click", () => {
+      const poemText = `আমার একটা উনি আছে, ডাকে আমায় দাদু বলে 
+উনি বড় শান্ত মানুষ, সরল-সোজা বাচ্চা সুলভ 
+দাদু আমার মনের মানুষ, প্রেম জোড়ানো আখি তার
+কেশগুলো তার একটু ছোট, ঘ্রাণটা তার অমৃত। 
+
+কথায় কথায় আমায় বলে,
+দাদু তুই দিবি ফাড়ি? আমায় ফেলে প্রবাস পাড়ি?
+অশ্রুসিক্ত নয়ন নিয়ে, আর্জি করে আমায় উনি,
+মেরো না দাদু আমায় কবু, ভুল করি সদা তবু 
+
+আমার দাদু অভিমানি, অভিমান তার একটু খানি
+বলে দাদু আমি তর, ডাকবে না তকে কবু কেউ
+
+আমার দাদু সত্যবাদী, একটু বেশি স্পষ্টভাষী 
+আবার উনি সরল-সোজা, বোঝে না কোন জটিলতা। 
+
+আমার দাদু একটু কটু, মাকে বকে নিত্য প্রতি
+মা ই যে তার প্রাণ, বাপ যেন স্বপ্নের কুমার।
+
+আমার দাদু বড্ড ভালো, সয় যে সে আমার কালো।
+আমার একজন উনি আছে, ডাকে আমায় দাদু বলে।`;
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = poemText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("কবিতাটি কপি হয়েছে!", "📋");
+      } catch (e) {
+        showToast("কপি করতে সমস্যা হয়েছে", "⚠️");
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    /**
+     * Allow user to dynamically load up to 4 local images into the gallery cards if desired
+     */
+    document.getElementById("photoUploadInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, 4);
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const targetImg = document.getElementById(`galleryImg${idx}`);
+          if (targetImg) targetImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      if (files.length > 0) {
+        showToast(`${files.length}টি ছবি গ্যালারিতে যুক্ত হয়েছে!`, "🖼️");
+      }
+    });
+
+    /**
+     * Event Listeners & Startup
+     */
+    document.getElementById("openGiftBtn").addEventListener("click", () => {
+      const overlay = document.getElementById("introOverlay");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => overlay.classList.add("hidden"), 700);
+      triggerConfettiBurst(90);
+      toggleMusic();
+    });
+
+    document.getElementById("musicToggleBtn").addEventListener("click", toggleMusic);
+    document.getElementById("confettiBtn").addEventListener("click", () => {
+      triggerConfettiBurst(80);
+      showToast("শুভ জন্মদিন, দাদু! 🎉", "❤️");
+    });
+
+    window.onload = function () {
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
